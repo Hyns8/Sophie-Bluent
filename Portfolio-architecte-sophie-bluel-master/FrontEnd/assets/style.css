@@ -186,3 +186,45 @@ footer nav ul {
 	margin: 2em
 }
 
+
+/* Filtres de la galerie */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-button {
+    height: 37px;
+    border: 1px solid #1D6154;
+    border-radius: 60px;
+    background-color: white;
+    color: #1D6154;
+    font-family: 'Syne';
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-button:nth-child(1) {
+    width: 100px;
+}
+
+.filter-button:nth-child(2) {
+    width: 100px;
+}
+
+.filter-button:nth-child(3) {
+    width: 157px;
+}
+
+.filter-button:nth-child(4) {
+    width: 198px;
+}
+
+.filter-button.active {
+    background-color: #1D6154;
+    color: white;
+}
+
