@@ -1,66 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-	<meta charset="UTF-8">
-	<title>Sophie Bluel - Architecte d'intérieur</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
-	<meta name="description" content="">
-	<link rel="stylesheet" href="./assets/style.css">
-</head>
-<body>
-<header>
-	<h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
-	<nav>
-		<ul>
-			<li>projets</li>
-			<li>contact</li>
-			<li>login</li>
-			<li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
-		</ul>
-	</nav>
-</header>
-<main>
-	<section id="introduction">
-		<figure>
-			<img src="./assets/images/sophie-bluel.png" alt="">
-		</figure>
-		<article>
-			<h2>Designer d'espace</h2>
-			<p>Je raconte votre histoire, je valorise vos idées. Je vous accompagne de la conception à la livraison finale du chantier.</p>
-			<p>Chaque projet sera étudié en commun, de façon à mettre en valeur les volumes, les matières et les couleurs dans le respect de l’esprit des lieux et le choix adapté des matériaux. Le suivi du chantier sera assuré dans le souci du détail, le respect du planning et du budget.</p>
-			<p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)</p>
-		</article>
-	</section>
-	<section id="portfolio">
-		<h2>Mes Projets</h2>
-		<div class="filters"></div>
-		<div class="gallery"></div>
-	</section>
-	<section id="contact">
-		<h2>Contact</h2>
-		<p>Vous avez un projet ? Discutons-en !</p>
-		<form action="#" method="post">
-			<label for="name">Nom</label>
-			<input type="text" name="name" id="name">
-			<label for="email">Email</label>
-			<input type="email" name="email" id="email">
-			<label for="message">Message</label>
-			<textarea name="message" id="message" cols="30" rows="10"></textarea>
-			<input type="submit" value="Envoyer">
-		</form>
-	</section>
-</main>
 
-<footer>
-	<nav>
-		<ul>
-			<li>Mentions Légales</li>
-		</ul>
-	</nav>
-</footer>
-<script type="module" src="./assets/js/index.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <title>Sophie Bluel - Architecte d'intérieur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <meta name="description" content="Portfolio de Sophie Bluel, architecte d'intérieur.">
+
+    <link rel="stylesheet" href="./assets/style.css">
+</head>
+
+<body>
+
+    <!-- Bandeau du mode édition -->
+    <div id="edit-banner" class="edit-banner" hidden>
+        <span aria-hidden="true">▣</span> Mode édition
+    </div>
+
+    <!-- En-tête et navigation -->
+    <header>
+        <h1>
+            Sophie Bluel
+            <span>Architecte d'intérieur</span>
+        </h1>
+
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="#portfolio">projets</a></li>
+                <li><a href="#contact">contact</a></li>
+                <li><a id="login-link" href="./login.html">login</a></li>
+                <li>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <img src="./assets/icons/instagram.png" alt="">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Présentation -->
+        <section id="introduction">
+            <figure>
+                <img src="./assets/images/sophie-bluel.png" alt="Portrait de Sophie Bluel">
+            </figure>
+
+            <article>
+                <h2>Designer d'espace</h2>
+
+                <p>
+                    Je raconte votre histoire, je valorise vos idées.
+                    Je vous accompagne de la conception à la livraison finale du chantier.
+                </p>
+
+                <p>
+                    Chaque projet sera étudié en commun, de façon à mettre en valeur les volumes,
+                    les matières et les couleurs dans le respect de l’esprit des lieux et le choix
+                    adapté des matériaux. Le suivi du chantier sera assuré dans le souci du détail,
+                    le respect du planning et du budget.
+                </p>
+
+                <p>
+                    En cas de besoin, une équipe pluridisciplinaire peut-être constituée :
+                    architecte DPLG, décorateur(trice).
+                </p>
+            </article>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio">
+
+            <div class="portfolio-heading">
+                <h2>Mes Projets</h2>
+
+                <button id="edit-button" class="edit-button" type="button" hidden>
+                    <span aria-hidden="true">✎</span> Modifier
+                </button>
+            </div>
+
+            <!-- Les filtres seront générés en JavaScript -->
+            <div class="filters" aria-label="Filtres des projets"></div>
+
+            <!-- Les projets seront récupérés depuis l'API -->
+            <div class="gallery" aria-live="polite"></div>
+
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Vous avez un projet ? Discutons-en !</p>
+
+            <form action="#" method="post">
+                <label for="name">Nom</label>
+                <input type="text" name="name" id="name">
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email">
+
+                <label for="message">Message</label>
+                <textarea name="message" id="message" cols="30" rows="10"></textarea>
+
+                <input type="submit" value="Envoyer">
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <nav aria-label="Navigation de pied de page">
+            <ul>
+                <li>Mentions Légales</li>
+            </ul>
+        </nav>
+    </footer>
+
+    <!-- Modale d'administration -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+
+        <div class="modal-content">
+
+            <button class="modal-close" type="button" data-close-modal aria-label="Fermer la fenêtre">
+                ×
+            </button>
+
+            <button id="back-to-gallery" class="modal-back" type="button" aria-label="Retour à la galerie" hidden>
+                ←
+            </button>
+
+            <h2 id="modal-title">Galerie photo</h2>
+
+            <!-- Vue galerie et suppression -->
+            <div id="modal-gallery" class="modal-gallery"></div>
+
+            <!-- Vue ajout d'un projet -->
+            <form id="modal-add-form" class="modal-add-form" hidden>
+
+                <div id="upload-area" class="upload-area">
+
+                    <div class="upload-icon" aria-hidden="true">▧</div>
+
+                    <label for="photo-image" class="upload-button">
+                        + Ajouter photo
+                    </label>
+
+                    <input id="photo-image" type="file" accept="image/png,image/jpeg">
+
+                    <p>jpg, png : 4 Mo max</p>
+
+                </div>
+
+                <img
+                    id="image-preview"
+                    class="image-preview"
+                    alt="Aperçu de l'image sélectionnée"
+                    hidden
+                >
+
+                <label for="photo-title">Titre</label>
+                <input id="photo-title" name="title" type="text" required>
+
+                <label for="photo-category">Catégorie</label>
+                <select id="photo-category" name="category" required>
+                    <option value="">Sélectionner une catégorie</option>
+                </select>
+
+                <p id="add-message" class="form-message" role="alert"></p>
+
+                <button id="submit-photo" class="primary-button" type="submit" disabled>
+                    Valider
+                </button>
+
+            </form>
+
+            <!-- Bouton d'ajout -->
+            <div class="modal-actions">
+                <button id="add-photo-button" class="primary-button" type="button">
+                    Ajouter une photo
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript principal -->
+    <script type="module" src="./assets/js/index.js"></script>
+
 </body>
 </html>
