@@ -1,31 +1,50 @@
 
-import { getWorks, getCategories, deleteWork } from "./api.js";
+import {
+    getWorks,
+    getCategories,
+    deleteWork
+} from "./api.js";
 
-// Éléments principaux de la page
+// ==========================================
+// 1. SÉLECTION DES ÉLÉMENTS HTML
+// ==========================================
+
+// Page d'accueil
 const galerie = document.querySelector(".gallery");
 const filtres = document.querySelector(".filters");
-
 const editBanner = document.querySelector("#edit-banner");
 const editButton = document.querySelector("#edit-button");
 const loginLink = document.querySelector("#login-link");
 
-// Éléments de la modale
+// Modale
 const modal = document.querySelector("#modal");
 const modalGallery = document.querySelector("#modal-gallery");
-const modalAddForm = document.querySelector("#modal-add-form");
 const closeModalButton = document.querySelector("[data-close-modal]");
 const addPhotoButton = document.querySelector("#add-photo-button");
-const backButton = document.querySelector("#modal-back");
+const backButton = document.querySelector("#back-to-gallery");
+const modalActions = document.querySelector(".modal-actions");
 
-// Données récupérées depuis l'API
+// Formulaire d'ajout
+const modalAddForm = document.querySelector("#modal-add-form");
+const photoInput = document.querySelector("#photo-image");
+const imagePreview = document.querySelector("#image-preview");
+const photoTitle = document.querySelector("#photo-title");
+const photoCategory = document.querySelector("#photo-category");
+const submitPhotoButton = document.querySelector("#submit-photo");
+const addMessage = document.querySelector("#add-message");
+
+// ==========================================
+// 2. DONNÉES
+// ==========================================
+
 let projets = [];
 let categories = [];
 
-// Vérifier si l'utilisateur est connecté
 let token = localStorage.getItem("token");
 
-
-// AFFICHER LES PROJETS SUR LA PAGE D'ACCUEIL
+// ==========================================
+// 3. AFFICHER LES PROJETS
+// ==========================================
 
 function afficherProjets(projetsAAfficher) {
     galerie.innerHTML = "";
@@ -47,8 +66,9 @@ function afficherProjets(projetsAAfficher) {
     });
 }
 
-
-// CRÉER LES FILTRES
+// ==========================================
+// 4. CRÉER LES FILTRES
+// ==========================================
 
 function afficherFiltres() {
     filtres.innerHTML = "";
@@ -66,6 +86,7 @@ function afficherFiltres() {
 
     categories.forEach((categorie) => {
         const bouton = document.createElement("button");
+
         bouton.textContent = categorie.name;
         bouton.classList.add("filter-button");
 
@@ -82,8 +103,9 @@ function afficherFiltres() {
     });
 }
 
-
-// GÉRER LE FILTRE ACTIF
+// ==========================================
+// 5. GÉRER LE FILTRE ACTIF
+// ==========================================
 
 function activerFiltre(boutonActif) {
     document.querySelectorAll(".filter-button").forEach((bouton) => {
@@ -93,12 +115,30 @@ function activerFiltre(boutonActif) {
     boutonActif.classList.add("active");
 }
 
+// ==========================================
+// 6. AFFICHER LES CATÉGORIES DU FORMULAIRE
+// ==========================================
 
-// AFFICHER LES PROJETS DANS LA MODALE
+function afficherCategoriesFormulaire() {
+    photoCategory.innerHTML = `
+        <option value="">Sélectionner une catégorie</option>
+    `;
+
+    categories.forEach((categorie) => {
+        const option = document.createElement("option");
+
+        option.value = categorie.id;
+        option.textContent = categorie.name;
+
+        photoCategory.appendChild(option);
+    });
+}
+
+// ==========================================
+// 7. AFFICHER LES PROJETS DANS LA MODALE
+// ==========================================
 
 function afficherGalerieModale() {
-    if (!modalGallery) return;
-
     modalGallery.innerHTML = "";
 
     projets.forEach((projet) => {
@@ -124,17 +164,16 @@ function afficherGalerieModale() {
     });
 }
 
-
-// SUPPRIMER UN PROJET
+// ==========================================
+// 8. SUPPRIMER UN PROJET
+// ==========================================
 
 async function supprimerProjet(id) {
     try {
         await deleteWork(id, token);
 
-        // Mettre à jour les données locales
         projets = projets.filter((projet) => projet.id !== id);
 
-        // Actualiser les deux galeries sans recharger la page
         afficherProjets(projets);
         afficherGalerieModale();
 
@@ -144,77 +183,141 @@ async function supprimerProjet(id) {
     }
 }
 
-
-// OUVRIR LA MODALE
+// ==========================================
+// 9. OUVRIR ET FERMER LA MODALE
+// ==========================================
 
 function ouvrirModale() {
-    if (!modal) return;
-
     modal.hidden = false;
+
     afficherGalerieModale();
 
-    if (modalGallery) modalGallery.hidden = false;
-    if (modalAddForm) modalAddForm.hidden = true;
+    modalGallery.hidden = false;
+    modalAddForm.hidden = true;
+
+    backButton.hidden = true;
+    modalActions.hidden = false;
 }
-
-
-// FERMER LA MODALE
 
 function fermerModale() {
-    if (!modal) return;
-
     modal.hidden = true;
 
-    if (modalGallery) modalGallery.hidden = false;
-    if (modalAddForm) modalAddForm.hidden = true;
+    modalGallery.hidden = false;
+    modalAddForm.hidden = true;
+
+    backButton.hidden = true;
+    modalActions.hidden = false;
 }
 
-
-// PASSER À L'AJOUT D'UNE PHOTO
+// ==========================================
+// 10. OUVRIR LE FORMULAIRE D'AJOUT
+// ==========================================
 
 function ouvrirFormulaireAjout() {
-    if (modalGallery) modalGallery.hidden = true;
-    if (modalAddForm) modalAddForm.hidden = false;
+    modalGallery.hidden = true;
+    modalAddForm.hidden = false;
+
+    modalActions.hidden = true;
+    backButton.hidden = false;
+
+    afficherCategoriesFormulaire();
 }
 
-
-// REVENIR À LA GALERIE DE LA MODALE
+// ==========================================
+// 11. REVENIR À LA GALERIE
+// ==========================================
 
 function revenirGalerie() {
-    if (modalGallery) modalGallery.hidden = false;
-    if (modalAddForm) modalAddForm.hidden = true;
+    modalGallery.hidden = false;
+    modalAddForm.hidden = true;
+
+    modalActions.hidden = false;
+    backButton.hidden = true;
 }
 
-
-// GÉRER L'AFFICHAGE DU MODE ÉDITION
+// ==========================================
+// 12. GÉRER LE MODE ÉDITION
+// ==========================================
 
 function afficherModeEdition() {
     if (!token) return;
 
-    if (editBanner) editBanner.hidden = false;
-    if (editButton) editButton.hidden = false;
+    editBanner.hidden = false;
+    editButton.hidden = false;
+    filtres.hidden = true;
 
-    // Masquer les filtres en mode édition
-    if (filtres) filtres.hidden = true;
+    loginLink.textContent = "logout";
+    loginLink.href = "#";
 
-    // Modifier le lien de connexion en déconnexion
-    if (loginLink) {
-        loginLink.textContent = "logout";
-        loginLink.href = "#";
+    loginLink.addEventListener("click", (event) => {
+        event.preventDefault();
 
-        loginLink.addEventListener("click", (event) => {
-            event.preventDefault();
+        localStorage.removeItem("token");
+        localStorage.removeItem("userId");
 
-            localStorage.removeItem("token");
-            localStorage.removeItem("userId");
-
-            window.location.reload();
-        });
-    }
+        window.location.reload();
+    });
 }
 
+// ==========================================
+// 13. PRÉVISUALISER L'IMAGE
+// ==========================================
 
-// INITIALISER LA PAGE
+function afficherApercuImage() {
+    const fichier = photoInput.files[0];
+
+    addMessage.textContent = "";
+
+    if (!fichier) {
+        imagePreview.hidden = true;
+        imagePreview.removeAttribute("src");
+        verifierFormulaire();
+        return;
+    }
+
+    const formatsAutorises = ["image/jpeg", "image/png"];
+
+    if (!formatsAutorises.includes(fichier.type)) {
+        addMessage.textContent = "Format non autorisé. Choisissez un JPG ou PNG.";
+        photoInput.value = "";
+        imagePreview.hidden = true;
+        verifierFormulaire();
+        return;
+    }
+
+    if (fichier.size > 4 * 1024 * 1024) {
+        addMessage.textContent = "L'image ne doit pas dépasser 4 Mo.";
+        photoInput.value = "";
+        imagePreview.hidden = true;
+        verifierFormulaire();
+        return;
+    }
+
+    imagePreview.src = URL.createObjectURL(fichier);
+    imagePreview.hidden = false;
+
+    verifierFormulaire();
+}
+
+// ==========================================
+// 14. VÉRIFIER LES CHAMPS DU FORMULAIRE
+// ==========================================
+
+function verifierFormulaire() {
+    const imageSelectionnee = photoInput.files.length > 0;
+    const titreRenseigne = photoTitle.value.trim() !== "";
+    const categorieSelectionnee = photoCategory.value !== "";
+
+    submitPhotoButton.disabled = !(
+        imageSelectionnee &&
+        titreRenseigne &&
+        categorieSelectionnee
+    );
+}
+
+// ==========================================
+// 15. INITIALISER LA PAGE
+// ==========================================
 
 async function initialiserPage() {
     try {
@@ -230,40 +333,50 @@ async function initialiserPage() {
         }
 
     } catch (error) {
-        console.error("Erreur lors du chargement de la page :", error);
+        console.error("Erreur lors du chargement :", error);
         galerie.textContent = "Impossible de charger les réalisations.";
     }
 }
 
+// ==========================================
+// 16. ÉCOUTEURS D'ÉVÉNEMENTS
+// ==========================================
 
-// ÉCOUTEURS D'ÉVÉNEMENTS DE LA MODALE
+// Bouton Modifier
+editButton.addEventListener("click", ouvrirModale);
 
-if (editButton) {
-    editButton.addEventListener("click", ouvrirModale);
-}
+// Fermer la modale avec la croix
+closeModalButton.addEventListener("click", fermerModale);
 
-if (closeModalButton) {
-    closeModalButton.addEventListener("click", fermerModale);
-}
+// Fermer en cliquant à l'extérieur
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        fermerModale();
+    }
+});
 
-if (addPhotoButton) {
-    addPhotoButton.addEventListener("click", ouvrirFormulaireAjout);
-}
+// Bouton Ajouter une photo
+addPhotoButton.addEventListener("click", ouvrirFormulaireAjout);
 
-if (backButton) {
-    backButton.addEventListener("click", revenirGalerie);
-}
+// Flèche de retour
+backButton.addEventListener("click", revenirGalerie);
 
-// Fermer la modale en cliquant sur l'arrière-plan
-if (modal) {
-    modal.addEventListener("click", (event) => {
-        if (event.target === modal) {
-            fermerModale();
-        }
-    });
-}
+// Sélection de l'image
+photoInput.addEventListener("change", afficherApercuImage);
 
+// Modification du titre
+photoTitle.addEventListener("input", verifierFormulaire);
 
-// LANCER L'APPLICATION
+// Modification de la catégorie
+photoCategory.addEventListener("change", verifierFormulaire);
+
+// Empêcher le rechargement du formulaire
+modalAddForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+});
+
+// ==========================================
+// 17. LANCEMENT DE L'APPLICATION
+// ==========================================
 
 initialiserPage();
