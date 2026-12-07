@@ -13,7 +13,7 @@ const loginLink = document.querySelector("#login-link");
 const modal = document.querySelector("#modal");
 const modalGallery = document.querySelector("#modal-gallery");
 const modalAddForm = document.querySelector("#modal-add-form");
-const closeModalButton = document.querySelector("#modal-close");
+const closeModalButton = document.querySelector("[data-close-modal]");
 const addPhotoButton = document.querySelector("#add-photo-button");
 const backButton = document.querySelector("#modal-back");
 
