@@ -1,5 +1,5 @@
 
-import { loginUser } from "./assets/js/api.js";
+import { loginUser } from "./api.js";
 
 // Récupérer les éléments du formulaire
 const loginForm = document.querySelector("#login-form");
