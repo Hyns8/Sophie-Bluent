@@ -417,7 +417,7 @@ body.is-admin {
     object-fit: cover;
 }
 
-.delete-work {
+.delete-button {
     position: absolute;
     top: 5px;
     right: 5px;
