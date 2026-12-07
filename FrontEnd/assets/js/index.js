@@ -1,8 +1,8 @@
-
 import {
     getWorks,
     getCategories,
-    deleteWork
+    deleteWork,
+    createWork
 } from "./api.js";
 
 // ==========================================
@@ -370,9 +370,66 @@ photoTitle.addEventListener("input", verifierFormulaire);
 // Modification de la catégorie
 photoCategory.addEventListener("change", verifierFormulaire);
 
-// Empêcher le rechargement du formulaire
-modalAddForm.addEventListener("submit", (event) => {
+// ==========================================
+// ENVOYER UNE NOUVELLE RÉALISATION À L'API
+// ==========================================
+
+modalAddForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    const fichier = photoInput.files[0];
+    const titre = photoTitle.value.trim();
+    const categorie = photoCategory.value;
+
+    // Vérifier que tous les champs sont renseignés
+    if (!fichier || !titre || !categorie) {
+        addMessage.textContent = "Veuillez compléter tous les champs.";
+        return;
+    }
+
+    if (!token) {
+        addMessage.textContent = "Vous devez être connecté pour ajouter une photo.";
+        return;
+    }
+
+    // Préparer les données pour l'API
+    const formData = new FormData();
+    formData.append("image", fichier);
+    formData.append("title", titre);
+    formData.append("category", categorie);
+
+    submitPhotoButton.disabled = true;
+    submitPhotoButton.textContent = "Envoi en cours...";
+    addMessage.textContent = "";
+
+    try {
+        // Envoyer la nouvelle réalisation au backend
+        const nouveauProjet = await createWork(formData, token);
+
+        // Ajouter le projet aux données de l'application
+        projets.push(nouveauProjet);
+
+        // Actualiser les deux galeries
+        afficherProjets(projets);
+        afficherGalerieModale();
+
+        // Réinitialiser le formulaire
+        modalAddForm.reset();
+        imagePreview.hidden = true;
+        imagePreview.removeAttribute("src");
+
+        addMessage.textContent = "Votre réalisation a bien été ajoutée.";
+        addMessage.classList.add("success");
+
+        revenirGalerie();
+
+    } catch (error) {
+        console.error("Erreur lors de l'ajout :", error);
+        addMessage.textContent = error.message || "Impossible d'ajouter cette réalisation.";
+    } finally {
+        submitPhotoButton.textContent = "Valider";
+        verifierFormulaire();
+    }
 });
 
 // ==========================================
