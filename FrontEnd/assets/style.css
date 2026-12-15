@@ -782,3 +782,25 @@ footer li {
 .upload-area input[type="file"] {
     display: none;
 }
+
+footer {
+    width: 100%;
+    height: 60px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 6.5%;
+    box-sizing: border-box;
+}
+
+footer nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+footer nav li {
+    font-size: 14px;
+    font-weight: 400;
+}
