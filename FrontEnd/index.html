@@ -144,26 +144,30 @@
             <!-- Vue ajout d'un projet -->
             <form id="modal-add-form" class="modal-add-form" hidden>
 
-                <div id="upload-area" class="upload-area">
+                
+        <div id="upload-area" class="upload-area">
 
-                    <div class="upload-icon" aria-hidden="true">▧</div>
+            <div class="upload-placeholder">
+                <div class="upload-icon" aria-hidden="true">▧</div>
 
-                    <label for="photo-image" class="upload-button">
-                        + Ajouter photo
-                    </label>
+                <label for="photo-image" class="upload-button">
+                    + Ajouter photo
+                </label>
 
-                    <input id="photo-image" type="file" accept="image/png,image/jpeg">
+                <p>jpg, png : 4 Mo max</p>
+            </div>
 
-                    <p>jpg, png : 4 Mo max</p>
+            <img
+                id="image-preview"
+                class="image-preview"
+                alt="Aperçu de l'image sélectionnée"
+                hidden
+            >
 
-                </div>
+            <input id="photo-image" type="file" accept="image/png,image/jpeg">
 
-                <img
-                    id="image-preview"
-                    class="image-preview"
-                    alt="Aperçu de l'image sélectionnée"
-                    hidden
-                >
+        </div>
+
 
                 <label for="photo-title">Titre</label>
                 <input id="photo-title" name="title" type="text" required>
