@@ -745,7 +745,10 @@ footer li {
 }
 
 
-/* Zone d'ajout et prévisualisation de la photo */
+/* =========================================
+   Zone d'ajout et prévisualisation de la photo 
+========================================= */
+
 .upload-area {
     width: 100%;
     height: 169px;
